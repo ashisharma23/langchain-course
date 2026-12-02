@@ -9,7 +9,7 @@ from langsmith import traceable
 
 MAX_ITERATIONS = 10
 MODEL = "qwen3.5:4b"
-MODEL = "gpt-5"
+#MODEL = "gpt-5"
 
 # --- Tools (LangChain @tool decorator) ---
 
@@ -40,7 +40,7 @@ def run_agent(question: str):
     tools_dict = {t.name: t for t in tools}
 
     # llm = init_chat_model(f"ollama:{MODEL}", temperature=0)
-    llm = init_chat_model(f"openai:{MODEL}", temperature=0)
+    llm = init_chat_model(f"ollama:{MODEL}", temperature=0)
     llm_with_tools = llm.bind_tools(tools)
 
     print(f"Question: {question}")
